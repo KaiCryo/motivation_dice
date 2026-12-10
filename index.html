@@ -50,7 +50,7 @@
     for(let a=0;a<vertices.length;a++)for(let b=a+1;b<vertices.length;b++)for(let c=b+1;c<vertices.length;c++){
       const A=vertices[a],B=vertices[b],C=vertices[c],u=B.map((x,i)=>x-A[i]),v=C.map((x,i)=>x-A[i]);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],d=n.reduce((s,x,i)=>s+x*A[i],0),pos=0,neg=0;
       for(let k=0;k<vertices.length;k++){if(k===a||k===b||k===c)continue;const side=n.reduce((s,x,i)=>s+x*vertices[k][i],-d);if(side>1e-6)pos++;if(side< -1e-6)neg++}
-      if(pos===0||neg===0){const len=Math.hypot(...n);n=n.map(x=>x/len);if(n.reduce((s,x,i)=>s+x*A[i],0)<0)n=n.map(x=>-x);faces.push({ids:[a,b,c],normal:n})}
+      if(pos===0||neg===0){const len=Math.hypot(...n);n=n.map(x=>x/len);const ids=[a,b,c];if(n.reduce((s,x,i)=>s+x*A[i],0)<0){n=n.map(x=>-x);[ids[1],ids[2]]=[ids[2],ids[1]]}faces.push({ids,normal:n})}
     }
     function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}
     function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
