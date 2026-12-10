@@ -14,84 +14,96 @@
     main{min-height:100svh;max-width:1100px;margin:auto;padding:28px 28px 24px;display:flex;flex-direction:column;align-items:center;position:relative}
     header{width:100%;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.counter{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
     .intro{text-align:center;margin-top:clamp(26px,5vh,52px);z-index:1}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(38px,6.6vw,68px);line-height:1.04;letter-spacing:-.065em;margin:13px 0 9px;font-weight:800}.intro p{margin:0;color:var(--muted);font-size:15px}
-    .stage{height:min(98vw,980px);width:min(100%,1000px);display:grid;place-items:center;perspective:1400px;position:relative;margin:0 auto}.halo{position:absolute;width:min(72vw,600px);aspect-ratio:1;border-radius:50%;background:#dfdfc7;filter:blur(68px);opacity:.66;transition:transform .6s,opacity .6s}.die-shadow{position:absolute;width:min(58vw,430px);height:52px;border-radius:50%;background:#253a2b;filter:blur(29px);opacity:.25;transform:translateY(min(42vw,410px));transition:all .55s}.die-canvas{position:relative;width:min(98vw,980px);height:auto;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 30px 24px #253a2b20);transform:translateZ(0)}
+    .stage{height:min(98vw,980px);width:min(100%,1000px);display:grid;place-items:center;perspective:1400px;position:relative;margin:0 auto}.halo{position:absolute;width:min(72vw,600px);aspect-ratio:1;border-radius:50%;background:#dfdfc7;filter:blur(68px);opacity:.66;transition:transform .6s,opacity .6s}.die-shadow{position:absolute;width:min(58vw,430px);height:52px;border-radius:50%;background:#253a2b;filter:blur(29px);opacity:.25;transform:translateY(min(42vw,410px));transition:all .55s}.die-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
     .result{min-height:78px;max-width:650px;text-align:center;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1}.result-label{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-height:16px}.answer{font-size:clamp(18px,2.7vw,24px);font-weight:700;line-height:1.35;letter-spacing:-.035em;margin-top:7px;opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s}.answer.show{opacity:1;transform:translateY(0)}
     .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 auto;z-index:1}.roll-button{border:0;border-radius:999px;background:var(--orange);color:#fffdf6;padding:17px 34px;font:700 15px Manrope,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 0 #cb5c37,0 13px 23px #cb5c3726;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}.roll-button:hover{background:#e76d43;transform:translateY(-2px);box-shadow:0 10px 0 #cb5c37,0 17px 25px #cb5c3728}.roll-button:active{transform:translateY(5px);box-shadow:0 3px 0 #cb5c37}.roll-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}.roll-button:disabled{cursor:wait;opacity:.82}.hint{font-size:11px;color:var(--muted)}footer{width:100%;display:flex;justify-content:center;margin-top:26px;font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#929186}
     .rolling .halo{transform:scale(1.18);opacity:.86}.rolling .die-shadow{width:min(36vw,250px);opacity:.37;filter:blur(30px)}
     @media(min-width:801px){
       main{height:100svh;min-height:640px;max-width:1440px;padding:20px 38px 16px;display:grid;grid-template-columns:minmax(300px,.78fr) minmax(460px,1.22fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"header header" "intro stage" "result stage" "actions stage" "footer footer";align-items:stretch;column-gap:18px;overflow:hidden}
       header{grid-area:header;align-self:center}.intro{grid-area:intro;text-align:left;align-self:end;margin:0 0 18px}.intro h1{font-size:clamp(38px,4vw,60px)}.intro p{max-width:340px;line-height:1.55}
-      .stage{grid-area:stage;height:auto;width:100%;min-height:0;margin:0;align-self:stretch}.die-canvas{width:min(64vw,84vh,780px)}.halo{width:min(48vw,560px)}.die-shadow{width:min(34vw,420px);transform:translateY(min(29vw,350px))}
+      .stage{grid-area:stage;height:auto;width:100%;min-height:0;margin:0;align-self:stretch}.die-canvas{width:100%;height:100%}.halo{width:min(48vw,560px)}.die-shadow{width:min(34vw,420px);transform:translateY(min(29vw,350px))}
       .result{grid-area:result;min-height:0;max-width:430px;text-align:left;padding:0;align-items:flex-start;align-self:center}.answer{font-size:clamp(18px,2vw,24px)}
       .actions{grid-area:actions;align-self:start;justify-self:start;align-items:flex-start;margin:0 0 16px}.roll-button{padding:16px 31px}
       footer{grid-area:footer;align-self:center;margin:0}
     }
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
-    @media(max-width:800px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:30px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:min(100vw,500px)}.die-shadow{transform:translateY(142px);width:72vw}.result{min-height:86px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:22px}}
-    @media(max-height:700px) and (min-width:801px){main{padding-top:12px;padding-bottom:10px}.intro h1{font-size:clamp(34px,3.5vw,48px)}.die-canvas{width:min(56vw,76vh,650px)}.roll-button{padding:13px 28px}footer{font-size:9px}}
+    @media(max-width:800px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:30px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:100%;height:100%}.die-shadow{transform:translateY(142px);width:72vw}.result{min-height:86px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:22px}}
+    @media(max-height:700px) and (min-width:801px){main{padding-top:12px;padding-bottom:10px}.intro h1{font-size:clamp(34px,3.5vw,48px)}.die-canvas{width:100%;height:100%}.roll-button{padding:13px 28px}footer{font-size:9px}}
   </style>
 </head>
 <body>
   <main>
     <header><span class="brand">✳ Дела зовут</span><span class="counter">20 ГРАНЕЙ · 1 ОТВЕТ</span></header>
-    <section class="intro"><div class="eyebrow">Твой внутренний оракул</div><h1>Пойти делать дела<br>прямо сейчас?</h1><p>Каждый ответ уже написан на своей грани.</p></section>
-    <section class="stage" aria-label="Объёмный двадцатигранный дайс"><div class="halo"></div><div class="die-shadow"></div><canvas class="die-canvas" id="die" width="1400" height="1400" role="img" aria-label="Трёхмерный дайс с ответами на гранях"></canvas></section>
+    <section class="intro"><div class="eyebrow">Твой внутренний оракул</div><h1>Пойти делать дела<br>прямо сейчас?</h1><p>У каждой грани свой ответ.</p></section>
+    <section class="stage" id="stage" aria-label="Вращающийся трёхмерный двадцатигранный дайс"><div class="halo"></div><div class="die-shadow"></div><canvas class="die-canvas" id="die" aria-label="Трёхмерная модель дайса с ответами на гранях"></canvas></section>
     <section class="result" aria-live="polite" aria-atomic="true"><span class="result-label" id="resultLabel">Готов бросить?</span><div class="answer" id="answer">Выбери ответ, который выпадет.</div></section>
-    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Ответы напечатаны прямо на гранях</span></section>
+    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Ответ нанесён на грань модели</span></section>
     <footer>Маленький знак вселенной · 2026</footer>
   </main>
-  <script>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+
     const answers=[
       'Ни в коем случае. Сегодня не тот день.','Нет. Даже не начинай.','Точно нет. Отложи это.','Не сегодня. Мир подождёт.','Скорее нет. Побереги силы.','Нет, если только это не срочно.','Пожалуй, не сейчас.','Лучше сначала выдохнуть и подумать.','Есть дела поважнее. Наверное.','Проверь ещё раз. Ты точно готов?','Может быть. Решай сам.','Похоже, можно попробовать.','Да, но начни с малого.','Хороший момент, чтобы взяться за дело.','Давай. Ты справишься.','Самое время начать.','Не откладывай — сделай первый шаг.','Да! Прямо сейчас будет отлично.','Абсолютно. Вперёд, ты готов.','Абсолютно. Прямо сейчас — лучшее, что ты можешь сделать.'
     ];
-    const canvas=document.querySelector('#die'),ctx=canvas.getContext('2d'),main=document.querySelector('main'),button=document.querySelector('#rollButton'),answerEl=document.querySelector('#answer'),label=document.querySelector('#resultLabel'),hint=document.querySelector('#hint');
+    const stage=document.querySelector('#stage'),canvas=document.querySelector('#die'),button=document.querySelector('#rollButton'),answerEl=document.querySelector('#answer'),label=document.querySelector('#resultLabel'),hint=document.querySelector('#hint'),main=document.querySelector('main');
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x000000,0);
+    const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,0,6.7);
+    scene.add(new THREE.HemisphereLight(0xfff8e9,0x243b2c,2.2));
+    const keyLight=new THREE.DirectionalLight(0xfff4dc,3.1);keyLight.position.set(-3.5,5,7);scene.add(keyLight);
+    const fillLight=new THREE.DirectionalLight(0xc9e0ca,1.5);fillLight.position.set(4,-2,4);scene.add(fillLight);
+    const die=new THREE.Group();scene.add(die);
+
     const phi=(1+Math.sqrt(5))/2,raw=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]];
-    const vertices=raw.map(v=>{const n=Math.hypot(...v);return v.map(x=>x/n)}),faces=[];
+    const vertices=raw.map(v=>new THREE.Vector3(...v).normalize()),faces=[];
     for(let a=0;a<vertices.length;a++)for(let b=a+1;b<vertices.length;b++)for(let c=b+1;c<vertices.length;c++){
-      const A=vertices[a],B=vertices[b],C=vertices[c],u=B.map((x,i)=>x-A[i]),v=C.map((x,i)=>x-A[i]);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],d=n.reduce((s,x,i)=>s+x*A[i],0),pos=0,neg=0;
-      for(let k=0;k<vertices.length;k++){if(k===a||k===b||k===c)continue;const side=n.reduce((s,x,i)=>s+x*vertices[k][i],-d);if(side>1e-6)pos++;if(side< -1e-6)neg++}
-      if(pos===0||neg===0){const len=Math.hypot(...n);n=n.map(x=>x/len);const ids=[a,b,c];if(n.reduce((s,x,i)=>s+x*A[i],0)<0){n=n.map(x=>-x);[ids[1],ids[2]]=[ids[2],ids[1]]}faces.push({ids,normal:n})}
+      const A=vertices[a],B=vertices[b],C=vertices[c],normal=new THREE.Vector3().subVectors(B,A).cross(new THREE.Vector3().subVectors(C,A));let pos=0,neg=0;
+      for(let k=0;k<vertices.length;k++){if(k===a||k===b||k===c)continue;const side=normal.dot(new THREE.Vector3().subVectors(vertices[k],A));if(side>1e-6)pos++;if(side< -1e-6)neg++}
+      if(pos===0||neg===0){normal.normalize();const ids=[a,b,c];if(normal.dot(A)<0){normal.negate();[ids[1],ids[2]]=[ids[2],ids[1]]}faces.push({ids,normal})}
     }
-    function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}
-    function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
-    function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0)}
-    function qMul(a,b){return[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]}
-    function qAxis(axis,angle){const s=Math.sin(angle/2),n=norm(axis);return[Math.cos(angle/2),n[0]*s,n[1]*s,n[2]*s]}
-    function qRotate(q,v){const r=qMul(qMul(q,[0,...v]),[q[0],-q[1],-q[2],-q[3]]);return r.slice(1)}
-    function qFromTo(a,b){const d=dot(a,b);if(d<-.999999)return qAxis([1,0,0],Math.PI);const c=cross(a,b);return norm([1+d,c[0],c[1],c[2]])}
-    function qSlerp(a,b,t){let d=dot(a,b),end=b;if(d<0){end=b.map(x=>-x);d=-d}if(d>.9995)return norm(a.map((x,i)=>x+(end[i]-x)*t));const th=Math.acos(Math.max(-1,Math.min(1,d))),s=Math.sin(th);return a.map((x,i)=>x*Math.sin((1-t)*th)/s+end[i]*Math.sin(t*th)/s)}
-    // Store a lettering basis per facet so each answer is painted into its own 3D plane.
-    faces.forEach(face=>{const q=qFromTo(face.normal,[0,0,1]),inverse=[q[0],-q[1],-q[2],-q[3]];face.textX=qRotate(inverse,[1,0,0]);face.textY=qRotate(inverse,[0,-1,0])});
-    const initial=qMul(qAxis([1,0,0],-.48),qAxis([0,1,0],.68));let rotation=initial,rolling=false;
-    function wrapWords(text,maxWidth,font){ctx.font=font;const words=text.split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
-    function render(){
-      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,radius=580,light=norm([-0.42,-0.65,1]);ctx.clearRect(0,0,W,H);
-      // Orthographic projection keeps the face lettering flat and undistorted while the solid turns in 3D.
-      const projected=vertices.map(v=>{const p=qRotate(rotation,v);return{x:cx+p[0]*radius,y:cy-p[1]*radius,z:p[2]*radius,world:p}});
-      const drawFaces=faces.map((f,i)=>{const pts=f.ids.map(id=>projected[id]),normal=qRotate(rotation,f.normal),depth=pts.reduce((s,p)=>s+p.z,0)/3;return{pts,world:f.ids.map(id=>projected[id].world),normal,depth,index:i,face:f}}).sort((a,b)=>a.depth-b.depth);
-      for(const f of drawFaces){const back=dot(f.normal,[0,0,1])<0;ctx.beginPath();ctx.moveTo(f.pts[0].x,f.pts[0].y);for(let i=1;i<3;i++)ctx.lineTo(f.pts[i].x,f.pts[i].y);ctx.closePath();
-        const shade=Math.max(0,dot(f.normal,light)),base=back?'#254631':'#315841',boost=Math.round(shade*30);ctx.fillStyle=back?'rgba(29,55,39,.32)':`rgb(${38+boost*.45},${78+boost},${56+boost*.65})`;ctx.fill();ctx.strokeStyle=back?'rgba(188,211,174,.22)':'rgba(181,211,176,.85)';ctx.lineWidth=2.2;ctx.stroke();
-        if(!back&&dot(f.normal,[0,0,1])>.28){
-          const [A,B,C]=f.pts,[wa,wb,wc]=f.world,face=f.face;
-          const local=world=>({x:dot(world,face.textX),y:dot(world,face.textY)}),la=local(wa),lb=local(wb),lc=local(wc);
-          const du1=lb.x-la.x,dv1=lb.y-la.y,du2=lc.x-la.x,dv2=lc.y-la.y,dx1=B.x-A.x,dy1=B.y-A.y,dx2=C.x-A.x,dy2=C.y-A.y,det=du1*dv2-du2*dv1;
-          const ma=(dx1*dv2-dx2*dv1)/det,mc=(-dx1*du2+dx2*du1)/det,mb=(dy1*dv2-dy2*dv1)/det,md=(-dy1*du2+dy2*du1)/det,me=A.x-ma*la.x-mc*la.y,mf=A.y-mb*la.x-md*la.y;
-          const side=(Math.hypot(du1,dv1)+Math.hypot(du2,dv2)+Math.hypot(lc.x-lb.x,lc.y-lb.y))/3,height=side*Math.sqrt(3)/2,maxWidth=side*.58;
-          ctx.save();ctx.clip();
-          // The local axes are attached to this facet in 3D, so the lettering turns with the face.
-          ctx.transform(ma,mb,mc,md,me,mf);
-          let size=side*.062,lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`);
-          while((lines.length*size*1.1>height*.62||lines.some(line=>ctx.measureText(line).width>maxWidth))&&size>side*.04){size-=side*.004;lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`)}
-          ctx.fillStyle='#f6f1e8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${size}px Manrope, sans-serif`;
-          const centerX=(la.x+lb.x+lc.x)/3,centerY=(la.y+lb.y+lc.y)/3,lineHeight=size*1.1,total=lines.length*lineHeight;lines.forEach((line,i)=>ctx.fillText(line,centerX,centerY-total/2+(i+.5)*lineHeight));ctx.restore()
-        }
-      }
-      requestAnimationFrame(render)
+    const green='#315841',edge='#91ad82',dieRadius=1.55,dieFaces=[];
+    function makeFaceTexture(face,index){
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=768;const c=canvas.getContext('2d'),size=canvas.width,pad=.075;
+      const align=new THREE.Quaternion().setFromUnitVectors(face.normal,new THREE.Vector3(0,0,1)),inverse=align.clone().invert();
+      const textX=new THREE.Vector3(1,0,0).applyQuaternion(inverse),textY=new THREE.Vector3(0,1,0).applyQuaternion(inverse);
+      const local=face.ids.map(id=>({x:vertices[id].dot(textX),y:vertices[id].dot(textY)}));
+      const minX=Math.min(...local.map(p=>p.x)),maxX=Math.max(...local.map(p=>p.x)),minY=Math.min(...local.map(p=>p.y)),maxY=Math.max(...local.map(p=>p.y));
+      const span=Math.max(maxX-minX,maxY-minY),centerX=(minX+maxX)/2,centerY=(minY+maxY)/2,usable=1-2*pad;const uv=local.map(p=>({u:.5+(p.x-centerX)/span*usable,v:.5+(p.y-centerY)/span*usable}));
+      const points=uv.map(p=>({x:p.u*size,y:(1-p.v)*size}));
+      c.clearRect(0,0,size,size);c.beginPath();c.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>c.lineTo(p.x,p.y));c.closePath();c.fillStyle=green;c.fill();c.strokeStyle=edge;c.lineWidth=7;c.stroke();
+      const centroid={x:points.reduce((s,p)=>s+p.x,0)/3,y:points.reduce((s,p)=>s+p.y,0)/3};
+      c.textAlign='center';c.textBaseline='middle';c.fillStyle='#c2d5b6';c.font='500 24px "DM Mono", monospace';c.fillText(String(index+1).padStart(2,'0'),centroid.x,centroid.y-size*.18);
+      const maxWidth=size*.54;let font=43;c.font=`700 ${font}px Manrope, sans-serif`;
+      const words=answers[index].split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);
+      while(lines.length*font*1.12>size*.34&&font>30){font-=2;c.font=`700 ${font}px Manrope, sans-serif`}
+      const lineHeight=font*1.12,total=lines.length*lineHeight;c.fillStyle='#fffaf0';c.font=`700 ${font}px Manrope, sans-serif`;
+      lines.forEach((text,i)=>c.fillText(text,centroid.x,centroid.y+size*.055-total/2+(i+.5)*lineHeight));
+      const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();texture.needsUpdate=true;return{texture,uv};
     }
-    render();
-    button.addEventListener('click',()=>{if(rolling)return;rolling=true;button.disabled=true;answerEl.classList.remove('show');label.textContent='Дайс катится…';hint.textContent='Ответы едут вместе с гранями';main.classList.add('rolling');const result=Math.floor(Math.random()*20),start=rotation,target=qFromTo(faces[result].normal,[0,0,1]),duration=2200,started=performance.now();
-      function tumble(now){const t=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-t,4),base=qSlerp(start,target,ease),spin=qAxis([.28,.92,.35],Math.PI*8*ease);rotation=qMul(base,spin);if(t<1)requestAnimationFrame(tumble);else{rotation=target;label.textContent=`Выпала грань ${result+1} из 20`;answerEl.textContent=answers[result];answerEl.classList.add('show');hint.textContent='Выпавший ответ виден и на верхней грани';main.classList.remove('rolling');button.disabled=false;rolling=false}}
-      requestAnimationFrame(tumble)
+    faces.forEach((face,index)=>{
+      const {texture,uv}=makeFaceTexture(face,index),positions=[],uvs=[];
+      face.ids.forEach((id,i)=>{const v=vertices[id].clone().multiplyScalar(dieRadius);positions.push(v.x,v.y,v.z);uvs.push(uv[i].u,uv[i].v)});
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex([0,1,2]);geometry.computeVertexNormals();
+      const material=new THREE.MeshStandardMaterial({map:texture,color:0xffffff,roughness:.72,metalness:.02,side:THREE.FrontSide});const mesh=new THREE.Mesh(geometry,material);mesh.userData.faceIndex=index;die.add(mesh);dieFaces.push(mesh);
+    });
+    // Fine seams outline the triangular panels, while every label remains a texture on its own mesh.
+    const edgeGeometry=new THREE.BufferGeometry(),edgePositions=[];const seen=new Set();
+    faces.forEach(face=>{for(let i=0;i<3;i++){const a=face.ids[i],b=face.ids[(i+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(':');if(seen.has(key))continue;seen.add(key);const va=vertices[a].clone().multiplyScalar(dieRadius*1.002),vb=vertices[b].clone().multiplyScalar(dieRadius*1.002);edgePositions.push(va.x,va.y,va.z,vb.x,vb.y,vb.z)}});
+    edgeGeometry.setAttribute('position',new THREE.Float32BufferAttribute(edgePositions,3));const seams=new THREE.LineSegments(edgeGeometry,new THREE.LineBasicMaterial({color:0x9ab78c,transparent:true,opacity:.8}));die.add(seams);
+    die.quaternion.setFromEuler(new THREE.Euler(-.48,.68,.02));
+
+    function resize(){const rect=stage.getBoundingClientRect();if(!rect.width||!rect.height)return;renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.fov=36;const fit=Math.max(1,1/camera.aspect);camera.position.z=6.7*Math.min(1.75,fit);camera.updateProjectionMatrix()}
+    new ResizeObserver(resize).observe(stage);resize();
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let rolling=false;
+    function render(){requestAnimationFrame(render);renderer.render(scene,camera)}render();
+    button.addEventListener('click',()=>{
+      if(rolling)return;rolling=true;button.disabled=true;answerEl.classList.remove('show');label.textContent='Дайс катится…';hint.textContent='Ответы вращаются вместе с моделью';main.classList.add('rolling');
+      const result=Math.floor(Math.random()*20),start=die.quaternion.clone(),target=new THREE.Quaternion().setFromUnitVectors(faces[result].normal,new THREE.Vector3(0,0,1)),axis=new THREE.Vector3(.38,.86,.34).normalize(),duration=reduceMotion?450:2600,started=performance.now();
+      function tumble(now){const t=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-t,4),base=new THREE.Quaternion().slerpQuaternions(start,target,ease),spin=new THREE.Quaternion().setFromAxisAngle(axis,Math.PI*8*ease);die.quaternion.copy(base.multiply(spin));die.position.y=Math.sin(ease*Math.PI*5)*(1-ease)*.16;
+        if(t<1){requestAnimationFrame(tumble);return}
+        die.quaternion.copy(target);die.position.y=0;label.textContent=`Выпала грань ${result+1} из 20`;answerEl.textContent=answers[result];answerEl.classList.add('show');hint.textContent='Ответ на модели совпадает с результатом';main.classList.remove('rolling');button.disabled=false;rolling=false;
+      }requestAnimationFrame(tumble)
     });
   </script>
 </body>
