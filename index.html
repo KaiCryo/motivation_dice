@@ -18,9 +18,17 @@
     .result{min-height:78px;max-width:650px;text-align:center;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1}.result-label{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-height:16px}.answer{font-size:clamp(18px,2.7vw,24px);font-weight:700;line-height:1.35;letter-spacing:-.035em;margin-top:7px;opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s}.answer.show{opacity:1;transform:translateY(0)}
     .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 auto;z-index:1}.roll-button{border:0;border-radius:999px;background:var(--orange);color:#fffdf6;padding:17px 34px;font:700 15px Manrope,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 0 #cb5c37,0 13px 23px #cb5c3726;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}.roll-button:hover{background:#e76d43;transform:translateY(-2px);box-shadow:0 10px 0 #cb5c37,0 17px 25px #cb5c3728}.roll-button:active{transform:translateY(5px);box-shadow:0 3px 0 #cb5c37}.roll-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}.roll-button:disabled{cursor:wait;opacity:.82}.hint{font-size:11px;color:var(--muted)}footer{width:100%;display:flex;justify-content:center;margin-top:26px;font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#929186}
     .rolling .halo{transform:scale(1.18);opacity:.86}.rolling .die-shadow{width:min(36vw,250px);opacity:.37;filter:blur(30px)}
+    @media(min-width:801px){
+      main{height:100svh;min-height:640px;max-width:1440px;padding:20px 38px 16px;display:grid;grid-template-columns:minmax(300px,.78fr) minmax(460px,1.22fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"header header" "intro stage" "result stage" "actions stage" "footer footer";align-items:stretch;column-gap:18px;overflow:hidden}
+      header{grid-area:header;align-self:center}.intro{grid-area:intro;text-align:left;align-self:end;margin:0 0 18px}.intro h1{font-size:clamp(38px,4vw,60px)}.intro p{max-width:340px;line-height:1.55}
+      .stage{grid-area:stage;height:auto;width:100%;min-height:0;margin:0;align-self:stretch}.die-canvas{width:min(64vw,84vh,780px)}.halo{width:min(48vw,560px)}.die-shadow{width:min(34vw,420px);transform:translateY(min(29vw,350px))}
+      .result{grid-area:result;min-height:0;max-width:430px;text-align:left;padding:0;align-items:flex-start;align-self:center}.answer{font-size:clamp(18px,2vw,24px)}
+      .actions{grid-area:actions;align-self:start;justify-self:start;align-items:flex-start;margin:0 0 16px}.roll-button{padding:16px 31px}
+      footer{grid-area:footer;align-self:center;margin:0}
+    }
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
-    @media(max-width:600px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:30px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:min(100vw,500px)}.die-shadow{transform:translateY(142px);width:72vw}.result{min-height:86px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:22px}}
-    @media(max-height:700px) and (min-width:601px){.intro{margin-top:14px}.stage{height:min(72vw,650px)}.die-canvas{width:min(72vw,650px)}.die-shadow{transform:translateY(min(31vw,275px))}footer{margin-top:14px}}
+    @media(max-width:800px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:30px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:min(100vw,500px)}.die-shadow{transform:translateY(142px);width:72vw}.result{min-height:86px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:22px}}
+    @media(max-height:700px) and (min-width:801px){main{padding-top:12px;padding-bottom:10px}.intro h1{font-size:clamp(34px,3.5vw,48px)}.die-canvas{width:min(56vw,76vh,650px)}.roll-button{padding:13px 28px}footer{font-size:9px}}
   </style>
 </head>
 <body>
@@ -57,8 +65,9 @@
     const initial=qMul(qAxis([1,0,0],-.48),qAxis([0,1,0],.68));let rotation=initial,rolling=false;
     function wrapWords(text,maxWidth,font){ctx.font=font;const words=text.split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
     function render(){
-      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,radius=465,focal=1520,light=norm([-0.42,-0.65,1]);ctx.clearRect(0,0,W,H);
-      const projected=vertices.map(v=>{const p=qRotate(rotation,v),z=focal/(focal-p[2]*radius);return{x:cx+p[0]*radius*z,y:cy-p[1]*radius*z,z:p[2]*radius,world:p}});
+      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,radius=580,light=norm([-0.42,-0.65,1]);ctx.clearRect(0,0,W,H);
+      // Orthographic projection keeps the face lettering flat and undistorted while the solid turns in 3D.
+      const projected=vertices.map(v=>{const p=qRotate(rotation,v);return{x:cx+p[0]*radius,y:cy-p[1]*radius,z:p[2]*radius,world:p}});
       const drawFaces=faces.map((f,i)=>{const pts=f.ids.map(id=>projected[id]),normal=qRotate(rotation,f.normal),depth=pts.reduce((s,p)=>s+p.z,0)/3;return{pts,world:f.ids.map(id=>projected[id].world),normal,depth,index:i,face:f}}).sort((a,b)=>a.depth-b.depth);
       for(const f of drawFaces){const back=dot(f.normal,[0,0,1])<0;ctx.beginPath();ctx.moveTo(f.pts[0].x,f.pts[0].y);for(let i=1;i<3;i++)ctx.lineTo(f.pts[i].x,f.pts[i].y);ctx.closePath();
         const shade=Math.max(0,dot(f.normal,light)),base=back?'#254631':'#315841',boost=Math.round(shade*30);ctx.fillStyle=back?'rgba(29,55,39,.32)':`rgb(${38+boost*.45},${78+boost},${56+boost*.65})`;ctx.fill();ctx.strokeStyle=back?'rgba(188,211,174,.22)':'rgba(181,211,176,.85)';ctx.lineWidth=2.2;ctx.stroke();
