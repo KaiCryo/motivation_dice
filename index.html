@@ -4,49 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f1e8">
-  <meta name="description" content="Брось двадцатигранный дайс и узнай, пора ли браться за дела.">
+  <meta name="description" content="Брось объёмный двадцатигранный дайс и узнай, пора ли браться за дела.">
   <title>Пора за дела?</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root{color-scheme:light;--paper:#f6f1e8;--ink:#172921;--green:#264c39;--orange:#f0784c;--muted:#777a6e}
+    :root{color-scheme:light;--paper:#f6f1e8;--ink:#172921;--orange:#f0784c;--muted:#777a6e}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");mix-blend-mode:multiply}
     main{min-height:100svh;max-width:1100px;margin:auto;padding:28px 28px 24px;display:flex;flex-direction:column;align-items:center;position:relative}
     header{width:100%;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.counter{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
-    .intro{text-align:center;margin-top:clamp(38px,8vh,78px);z-index:1}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.065em;margin:15px 0 10px;font-weight:800}.intro p{margin:0;color:var(--muted);font-size:15px}
-    .stage{height:clamp(260px,43vh,390px);width:min(100%,520px);display:grid;place-items:center;perspective:1000px;position:relative}.halo{position:absolute;width:270px;height:270px;border-radius:50%;background:#dfdfc7;filter:blur(40px);opacity:.56;transition:transform .5s,opacity .5s}.dice-wrap{width:240px;height:240px;display:grid;place-items:center;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.dice-wrap:after{content:"";position:absolute;z-index:-1;bottom:-24px;width:155px;height:24px;border-radius:50%;background:#253a2b;filter:blur(17px);opacity:.21;transform:translateZ(-60px);transition:all .5s}.dice-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 14px #253a2b20)}.dice-shell{fill:#315841;stroke:#1d392a;stroke-width:3;stroke-linejoin:round}.facet{fill:#3b664c;stroke:#679075;stroke-width:1.4;stroke-linejoin:round}.facet:nth-of-type(even){fill:#345e44}.facet-text{fill:#f6f1e8;font:500 13px 'DM Mono',monospace;text-anchor:middle;dominant-baseline:central}.top-glint{fill:#80a181;opacity:.35}.roll-mark{font:500 10px 'DM Mono',monospace;fill:#d7e4c9;text-anchor:middle;dominant-baseline:central}
-    .result{min-height:84px;max-width:570px;text-align:center;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1}.result-label{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-height:16px}.answer{font-size:clamp(18px,3vw,24px);font-weight:700;line-height:1.35;letter-spacing:-.035em;margin-top:8px;opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s}.answer.show{opacity:1;transform:translateY(0)}
-    .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 auto;z-index:1}.roll-button{border:0;border-radius:999px;background:var(--orange);color:#fffdf6;padding:17px 34px;font:700 15px Manrope,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 0 #cb5c37,0 13px 23px #cb5c3726;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}.roll-button:hover{background:#e76d43;transform:translateY(-2px);box-shadow:0 10px 0 #cb5c37,0 17px 25px #cb5c3728}.roll-button:active{transform:translateY(5px);box-shadow:0 3px 0 #cb5c37}.roll-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}.roll-button:disabled{cursor:wait;opacity:.82}.hint{font-size:11px;color:var(--muted)}footer{width:100%;display:flex;justify-content:center;margin-top:42px;font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#929186}
-    .rolling .dice-wrap{animation:roll 1.15s cubic-bezier(.35,.03,.24,1) both}.rolling .halo{transform:scale(1.35);opacity:.85}.rolling .dice-wrap:after{width:120px;opacity:.35;filter:blur(23px)}
-    @keyframes roll{0%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0) scale(1)}15%{transform:translateY(-24px) rotateX(130deg) rotateY(190deg) rotateZ(-26deg) scale(1.06)}38%{transform:translateY(3px) rotateX(440deg) rotateY(510deg) rotateZ(27deg) scale(.96)}62%{transform:translateY(-19px) rotateX(770deg) rotateY(850deg) rotateZ(-17deg) scale(1.04)}82%{transform:translateY(5px) rotateX(1050deg) rotateY(1120deg) rotateZ(9deg) scale(.98)}100%{transform:translateY(0) rotateX(1260deg) rotateY(1440deg) rotateZ(0) scale(1)}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-    @media(max-height:700px){.intro{margin-top:30px}.stage{height:270px}.dice-wrap{width:205px;height:205px}.result{min-height:74px}footer{margin-top:20px}}
+    .intro{text-align:center;margin-top:clamp(26px,5vh,52px);z-index:1}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(38px,6.6vw,68px);line-height:1.04;letter-spacing:-.065em;margin:13px 0 9px;font-weight:800}.intro p{margin:0;color:var(--muted);font-size:15px}
+    .stage{height:clamp(360px,53vh,540px);width:min(100%,700px);display:grid;place-items:center;perspective:1100px;position:relative;margin:0 auto}.halo{position:absolute;width:min(64vw,440px);aspect-ratio:1;border-radius:50%;background:#dfdfc7;filter:blur(58px);opacity:.66;transition:transform .6s,opacity .6s}.die-shadow{position:absolute;width:min(45vw,320px);height:40px;border-radius:50%;background:#253a2b;filter:blur(25px);opacity:.25;transform:translateY(160px);transition:all .55s}.die-canvas{position:relative;width:min(83vw,560px);height:auto;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 26px 20px #253a2b20);transform:translateZ(0)}
+    .result{min-height:78px;max-width:650px;text-align:center;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1}.result-label{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-height:16px}.answer{font-size:clamp(18px,2.7vw,24px);font-weight:700;line-height:1.35;letter-spacing:-.035em;margin-top:7px;opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s}.answer.show{opacity:1;transform:translateY(0)}
+    .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 auto;z-index:1}.roll-button{border:0;border-radius:999px;background:var(--orange);color:#fffdf6;padding:17px 34px;font:700 15px Manrope,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 0 #cb5c37,0 13px 23px #cb5c3726;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}.roll-button:hover{background:#e76d43;transform:translateY(-2px);box-shadow:0 10px 0 #cb5c37,0 17px 25px #cb5c3728}.roll-button:active{transform:translateY(5px);box-shadow:0 3px 0 #cb5c37}.roll-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}.roll-button:disabled{cursor:wait;opacity:.82}.hint{font-size:11px;color:var(--muted)}footer{width:100%;display:flex;justify-content:center;margin-top:26px;font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#929186}
+    .rolling .halo{transform:scale(1.18);opacity:.86}.rolling .die-shadow{width:min(36vw,250px);opacity:.37;filter:blur(30px)}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    @media(max-height:760px){.intro{margin-top:20px}.stage{height:370px}.die-canvas{width:min(70vw,410px)}.die-shadow{transform:translateY(125px)}footer{margin-top:16px}}
   </style>
 </head>
 <body>
   <main>
     <header><span class="brand">✳ Дела зовут</span><span class="counter">20 ГРАНЕЙ · 1 ОТВЕТ</span></header>
-    <section class="intro"><div class="eyebrow">Твой внутренний оракул</div><h1>Пойти делать дела<br>прямо сейчас?</h1><p>Двадцать граней. Один честный ответ.</p></section>
-    <section class="stage" id="stage" aria-label="Двадцатигранный дайс"><div class="halo"></div>
-      <div class="dice-wrap" id="diceWrap" aria-hidden="true"><svg class="dice-svg" viewBox="0 0 240 240" role="img" aria-label="Двадцатигранный дайс">
-        <polygon class="dice-shell" points="120,12 207,65 225,151 120,222 15,151 33,65"/>
-        <polygon class="facet" points="120,12 164,78 120,94 76,78"/><polygon class="facet" points="120,12 164,78 207,65"/><polygon class="facet" points="120,12 76,78 33,65"/>
-        <polygon class="facet" points="76,78 120,94 91,145 33,151"/><polygon class="facet" points="164,78 120,94 149,145 207,151"/><polygon class="facet" points="120,94 149,145 120,222 91,145"/>
-        <polygon class="facet" points="33,65 76,78 33,151 15,151"/><polygon class="facet" points="207,65 164,78 207,151 225,151"/><polygon class="facet" points="33,151 91,145 120,222 15,151"/><polygon class="facet" points="207,151 149,145 120,222 225,151"/>
-        <path class="top-glint" d="M120 18 153 68 120 81 87 68Z"/><text class="facet-text" x="120" y="60" id="faceNumber">20</text>
-        <text class="roll-mark" x="52" y="105">?</text><text class="roll-mark" x="188" y="105">?</text><text class="roll-mark" x="58" y="166">?</text><text class="roll-mark" x="182" y="166">?</text><text class="roll-mark" x="120" y="171">?</text>
-      </svg></div>
-    </section>
-    <section class="result" aria-live="polite" aria-atomic="true"><span class="result-label" id="resultLabel">Кости брошены?</span><div class="answer" id="answer">Проверь свою удачу.</div></section>
-    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Ответ уже где-то на грани</span></section>
+    <section class="intro"><div class="eyebrow">Твой внутренний оракул</div><h1>Пойти делать дела<br>прямо сейчас?</h1><p>Каждый ответ уже написан на своей грани.</p></section>
+    <section class="stage" aria-label="Объёмный двадцатигранный дайс"><div class="halo"></div><div class="die-shadow"></div><canvas class="die-canvas" id="die" width="900" height="900" role="img" aria-label="Трёхмерный дайс с ответами на гранях"></canvas></section>
+    <section class="result" aria-live="polite" aria-atomic="true"><span class="result-label" id="resultLabel">Готов бросить?</span><div class="answer" id="answer">Выбери ответ, который выпадет.</div></section>
+    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Вращается сам дайс — не картинка</span></section>
     <footer>Маленький знак вселенной · 2026</footer>
   </main>
   <script>
     const answers=[
       'Ни в коем случае. Сегодня не тот день.','Нет. Даже не начинай.','Точно нет. Отложи это.','Не сегодня. Мир подождёт.','Скорее нет. Побереги силы.','Нет, если только это не срочно.','Пожалуй, не сейчас.','Лучше сначала выдохнуть и подумать.','Есть дела поважнее. Наверное.','Проверь ещё раз. Ты точно готов?','Может быть. Решай сам.','Похоже, можно попробовать.','Да, но начни с малого.','Хороший момент, чтобы взяться за дело.','Давай. Ты справишься.','Самое время начать.','Не откладывай — сделай первый шаг.','Да! Прямо сейчас будет отлично.','Абсолютно. Вперёд, ты готов.','Абсолютно. Прямо сейчас — лучшее, что ты можешь сделать.'
     ];
-    const main=document.querySelector('main'),button=document.querySelector('#rollButton'),answer=document.querySelector('#answer'),label=document.querySelector('#resultLabel'),hint=document.querySelector('#hint'),face=document.querySelector('#faceNumber');let rolling=false;
-    button.addEventListener('click',()=>{if(rolling)return;rolling=true;button.disabled=true;answer.classList.remove('show');label.textContent='Дайс в пути…';hint.textContent='Ловим ответ на лету';main.classList.remove('rolling');void main.offsetWidth;main.classList.add('rolling');const result=Math.floor(Math.random()*20);let tick=0;const ticker=setInterval(()=>{face.textContent=String(Math.ceil(Math.random()*20));if(++tick>=15){clearInterval(ticker);face.textContent=String(result+1)}},75);setTimeout(()=>{main.classList.remove('rolling');label.textContent=`Выпало ${result+1} из 20`;answer.textContent=answers[result];answer.classList.add('show');hint.textContent='Не нравится ответ? Брось ещё раз';button.disabled=false;rolling=false},1250)});
+    const canvas=document.querySelector('#die'),ctx=canvas.getContext('2d'),main=document.querySelector('main'),button=document.querySelector('#rollButton'),answerEl=document.querySelector('#answer'),label=document.querySelector('#resultLabel'),hint=document.querySelector('#hint');
+    const phi=(1+Math.sqrt(5))/2,raw=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]];
+    const vertices=raw.map(v=>{const n=Math.hypot(...v);return v.map(x=>x/n)}),faces=[];
+    for(let a=0;a<vertices.length;a++)for(let b=a+1;b<vertices.length;b++)for(let c=b+1;c<vertices.length;c++){
+      const A=vertices[a],B=vertices[b],C=vertices[c],u=B.map((x,i)=>x-A[i]),v=C.map((x,i)=>x-A[i]);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],d=n.reduce((s,x,i)=>s+x*A[i],0),pos=0,neg=0;
+      for(let k=0;k<vertices.length;k++){if(k===a||k===b||k===c)continue;const side=n.reduce((s,x,i)=>s+x*vertices[k][i],-d);if(side>1e-6)pos++;if(side< -1e-6)neg++}
+      if(pos===0||neg===0){const len=Math.hypot(...n);n=n.map(x=>x/len);if(n.reduce((s,x,i)=>s+x*A[i],0)<0)n=n.map(x=>-x);faces.push({ids:[a,b,c],normal:n})}
+    }
+    function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}
+    function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+    function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0)}
+    function qMul(a,b){return[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]]}
+    function qAxis(axis,angle){const s=Math.sin(angle/2),n=norm(axis);return[Math.cos(angle/2),n[0]*s,n[1]*s,n[2]*s]}
+    function qRotate(q,v){const r=qMul(qMul(q,[0,...v]),[q[0],-q[1],-q[2],-q[3]]);return r.slice(1)}
+    function qFromTo(a,b){const d=dot(a,b);if(d<-.999999)return qAxis([1,0,0],Math.PI);const c=cross(a,b);return norm([1+d,c[0],c[1],c[2]])}
+    function qSlerp(a,b,t){let d=dot(a,b),end=b;if(d<0){end=b.map(x=>-x);d=-d}if(d>.9995)return norm(a.map((x,i)=>x+(end[i]-x)*t));const th=Math.acos(Math.max(-1,Math.min(1,d))),s=Math.sin(th);return a.map((x,i)=>x*Math.sin((1-t)*th)/s+end[i]*Math.sin(t*th)/s)}
+    const initial=qMul(qAxis([1,0,0],-.48),qAxis([0,1,0],.68));let rotation=initial,rolling=false;
+    function wrapWords(text,maxWidth,font){ctx.font=font;const words=text.split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+    function render(){
+      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,radius=330,focal=1250,light=norm([-0.42,-0.65,1]);ctx.clearRect(0,0,W,H);
+      const projected=vertices.map(v=>{const p=qRotate(rotation,v),z=focal/(focal-p[2]*radius);return{x:cx+p[0]*radius*z,y:cy-p[1]*radius*z,z:p[2]*radius,world:p}});
+      const drawFaces=faces.map((f,i)=>{const pts=f.ids.map(id=>projected[id]),normal=qRotate(rotation,f.normal),depth=pts.reduce((s,p)=>s+p.z,0)/3;return{pts,normal,depth,index:i}}).sort((a,b)=>a.depth-b.depth);
+      for(const f of drawFaces){const back=dot(f.normal,[0,0,1])<0;ctx.beginPath();ctx.moveTo(f.pts[0].x,f.pts[0].y);for(let i=1;i<3;i++)ctx.lineTo(f.pts[i].x,f.pts[i].y);ctx.closePath();
+        const shade=Math.max(0,dot(f.normal,light)),base=back?'#254631':'#315841',boost=Math.round(shade*30);ctx.fillStyle=back?'rgba(29,55,39,.32)':`rgb(${38+boost*.45},${78+boost},${56+boost*.65})`;ctx.fill();ctx.strokeStyle=back?'rgba(188,211,174,.22)':'rgba(181,211,176,.85)';ctx.lineWidth=2.2;ctx.stroke();
+        if(!back){ctx.save();ctx.clip();const center={x:(f.pts[0].x+f.pts[1].x+f.pts[2].x)/3,y:(f.pts[0].y+f.pts[1].y+f.pts[2].y)/3};const width=Math.min(...[0,1,2].map(i=>Math.hypot(f.pts[i].x-f.pts[(i+1)%3].x,f.pts[i].y-f.pts[(i+1)%3].y)))*.58;let size=Math.max(10,Math.min(17,width/5.2)),lines=wrapWords(answers[f.index],width,`600 ${size}px Manrope, sans-serif`);while(lines.length*size*1.12>width*.95&&size>8){size--;lines=wrapWords(answers[f.index],width,`600 ${size}px Manrope, sans-serif`)}ctx.fillStyle='#f6f1e8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`600 ${size}px Manrope, sans-serif`;const total=lines.length*size*1.08;lines.forEach((line,i)=>ctx.fillText(line,center.x,center.y-total/2+(i+.5)*size*1.08,width));ctx.restore()}
+      }
+      requestAnimationFrame(render)
+    }
+    render();
+    button.addEventListener('click',()=>{if(rolling)return;rolling=true;button.disabled=true;answerEl.classList.remove('show');label.textContent='Дайс катится…';hint.textContent='Ответы едут вместе с гранями';main.classList.add('rolling');const result=Math.floor(Math.random()*20),start=rotation,target=qFromTo(faces[result].normal,[0,0,1]),duration=2200,started=performance.now();
+      function tumble(now){const t=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-t,4),base=qSlerp(start,target,ease),spin=qAxis([.28,.92,.35],Math.PI*8*ease);rotation=qMul(base,spin);if(t<1)requestAnimationFrame(tumble);else{rotation=target;label.textContent=`Выпала грань ${result+1} из 20`;answerEl.textContent=answers[result];answerEl.classList.add('show');hint.textContent='Выпавший ответ виден и на верхней грани';main.classList.remove('rolling');button.disabled=false;rolling=false}}
+      requestAnimationFrame(tumble)
+    });
   </script>
 </body>
 </html>
