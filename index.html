@@ -71,17 +71,17 @@
       const drawFaces=faces.map((f,i)=>{const pts=f.ids.map(id=>projected[id]),normal=qRotate(rotation,f.normal),depth=pts.reduce((s,p)=>s+p.z,0)/3;return{pts,world:f.ids.map(id=>projected[id].world),normal,depth,index:i,face:f}}).sort((a,b)=>a.depth-b.depth);
       for(const f of drawFaces){const back=dot(f.normal,[0,0,1])<0;ctx.beginPath();ctx.moveTo(f.pts[0].x,f.pts[0].y);for(let i=1;i<3;i++)ctx.lineTo(f.pts[i].x,f.pts[i].y);ctx.closePath();
         const shade=Math.max(0,dot(f.normal,light)),base=back?'#254631':'#315841',boost=Math.round(shade*30);ctx.fillStyle=back?'rgba(29,55,39,.32)':`rgb(${38+boost*.45},${78+boost},${56+boost*.65})`;ctx.fill();ctx.strokeStyle=back?'rgba(188,211,174,.22)':'rgba(181,211,176,.85)';ctx.lineWidth=2.2;ctx.stroke();
-        if(!back){
+        if(!back&&dot(f.normal,[0,0,1])>.28){
           const [A,B,C]=f.pts,[wa,wb,wc]=f.world,face=f.face;
           const local=world=>({x:dot(world,face.textX),y:dot(world,face.textY)}),la=local(wa),lb=local(wb),lc=local(wc);
           const du1=lb.x-la.x,dv1=lb.y-la.y,du2=lc.x-la.x,dv2=lc.y-la.y,dx1=B.x-A.x,dy1=B.y-A.y,dx2=C.x-A.x,dy2=C.y-A.y,det=du1*dv2-du2*dv1;
           const ma=(dx1*dv2-dx2*dv1)/det,mc=(-dx1*du2+dx2*du1)/det,mb=(dy1*dv2-dy2*dv1)/det,md=(-dy1*du2+dy2*du1)/det,me=A.x-ma*la.x-mc*la.y,mf=A.y-mb*la.x-md*la.y;
-          const side=(Math.hypot(du1,dv1)+Math.hypot(du2,dv2)+Math.hypot(lc.x-lb.x,lc.y-lb.y))/3,height=side*Math.sqrt(3)/2,maxWidth=side*.62;
+          const side=(Math.hypot(du1,dv1)+Math.hypot(du2,dv2)+Math.hypot(lc.x-lb.x,lc.y-lb.y))/3,height=side*Math.sqrt(3)/2,maxWidth=side*.58;
           ctx.save();ctx.clip();
           // The local axes are attached to this facet in 3D, so the lettering turns with the face.
           ctx.transform(ma,mb,mc,md,me,mf);
-          let size=side*.085,lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`);
-          while((lines.length*size*1.1>height*.62||lines.some(line=>ctx.measureText(line).width>maxWidth))&&size>side*.05){size-=side*.005;lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`)}
+          let size=side*.062,lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`);
+          while((lines.length*size*1.1>height*.62||lines.some(line=>ctx.measureText(line).width>maxWidth))&&size>side*.04){size-=side*.004;lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`)}
           ctx.fillStyle='#f6f1e8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${size}px Manrope, sans-serif`;
           const centerX=(la.x+lb.x+lc.x)/3,centerY=(la.y+lb.y+lc.y)/3,lineHeight=size*1.1,total=lines.length*lineHeight;lines.forEach((line,i)=>ctx.fillText(line,centerX,centerY-total/2+(i+.5)*lineHeight));ctx.restore()
         }
