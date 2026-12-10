@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="Брось двадцатигранный дайс и узнай, пора ли браться за дела.">
+  <title>Пора за дела?</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:light;--paper:#f6f1e8;--ink:#172921;--green:#264c39;--orange:#f0784c;--muted:#777a6e}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+    main{min-height:100svh;max-width:1100px;margin:auto;padding:28px 28px 24px;display:flex;flex-direction:column;align-items:center;position:relative}
+    header{width:100%;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.counter{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
+    .intro{text-align:center;margin-top:clamp(38px,8vh,78px);z-index:1}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.065em;margin:15px 0 10px;font-weight:800}.intro p{margin:0;color:var(--muted);font-size:15px}
+    .stage{height:clamp(260px,43vh,390px);width:min(100%,520px);display:grid;place-items:center;perspective:1000px;position:relative}.halo{position:absolute;width:270px;height:270px;border-radius:50%;background:#dfdfc7;filter:blur(40px);opacity:.56;transition:transform .5s,opacity .5s}.dice-wrap{width:240px;height:240px;display:grid;place-items:center;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.dice-wrap:after{content:"";position:absolute;z-index:-1;bottom:-24px;width:155px;height:24px;border-radius:50%;background:#253a2b;filter:blur(17px);opacity:.21;transform:translateZ(-60px);transition:all .5s}.dice-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 14px #253a2b20)}.dice-shell{fill:#315841;stroke:#1d392a;stroke-width:3;stroke-linejoin:round}.facet{fill:#3b664c;stroke:#679075;stroke-width:1.4;stroke-linejoin:round}.facet:nth-of-type(even){fill:#345e44}.facet-text{fill:#f6f1e8;font:500 13px 'DM Mono',monospace;text-anchor:middle;dominant-baseline:central}.top-glint{fill:#80a181;opacity:.35}.roll-mark{font:500 10px 'DM Mono',monospace;fill:#d7e4c9;text-anchor:middle;dominant-baseline:central}
+    .result{min-height:84px;max-width:570px;text-align:center;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1}.result-label{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-height:16px}.answer{font-size:clamp(18px,3vw,24px);font-weight:700;line-height:1.35;letter-spacing:-.035em;margin-top:8px;opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s}.answer.show{opacity:1;transform:translateY(0)}
+    .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 auto;z-index:1}.roll-button{border:0;border-radius:999px;background:var(--orange);color:#fffdf6;padding:17px 34px;font:700 15px Manrope,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 0 #cb5c37,0 13px 23px #cb5c3726;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}.roll-button:hover{background:#e76d43;transform:translateY(-2px);box-shadow:0 10px 0 #cb5c37,0 17px 25px #cb5c3728}.roll-button:active{transform:translateY(5px);box-shadow:0 3px 0 #cb5c37}.roll-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}.roll-button:disabled{cursor:wait;opacity:.82}.hint{font-size:11px;color:var(--muted)}footer{width:100%;display:flex;justify-content:center;margin-top:42px;font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#929186}
+    .rolling .dice-wrap{animation:roll 1.15s cubic-bezier(.35,.03,.24,1) both}.rolling .halo{transform:scale(1.35);opacity:.85}.rolling .dice-wrap:after{width:120px;opacity:.35;filter:blur(23px)}
+    @keyframes roll{0%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0) scale(1)}15%{transform:translateY(-24px) rotateX(130deg) rotateY(190deg) rotateZ(-26deg) scale(1.06)}38%{transform:translateY(3px) rotateX(440deg) rotateY(510deg) rotateZ(27deg) scale(.96)}62%{transform:translateY(-19px) rotateX(770deg) rotateY(850deg) rotateZ(-17deg) scale(1.04)}82%{transform:translateY(5px) rotateX(1050deg) rotateY(1120deg) rotateZ(9deg) scale(.98)}100%{transform:translateY(0) rotateX(1260deg) rotateY(1440deg) rotateZ(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    @media(max-height:700px){.intro{margin-top:30px}.stage{height:270px}.dice-wrap{width:205px;height:205px}.result{min-height:74px}footer{margin-top:20px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="brand">✳ Дела зовут</span><span class="counter">20 ГРАНЕЙ · 1 ОТВЕТ</span></header>
+    <section class="intro"><div class="eyebrow">Твой внутренний оракул</div><h1>Пойти делать дела<br>прямо сейчас?</h1><p>Двадцать граней. Один честный ответ.</p></section>
+    <section class="stage" id="stage" aria-label="Двадцатигранный дайс"><div class="halo"></div>
+      <div class="dice-wrap" id="diceWrap" aria-hidden="true"><svg class="dice-svg" viewBox="0 0 240 240" role="img" aria-label="Двадцатигранный дайс">
+        <polygon class="dice-shell" points="120,12 207,65 225,151 120,222 15,151 33,65"/>
+        <polygon class="facet" points="120,12 164,78 120,94 76,78"/><polygon class="facet" points="120,12 164,78 207,65"/><polygon class="facet" points="120,12 76,78 33,65"/>
+        <polygon class="facet" points="76,78 120,94 91,145 33,151"/><polygon class="facet" points="164,78 120,94 149,145 207,151"/><polygon class="facet" points="120,94 149,145 120,222 91,145"/>
+        <polygon class="facet" points="33,65 76,78 33,151 15,151"/><polygon class="facet" points="207,65 164,78 207,151 225,151"/><polygon class="facet" points="33,151 91,145 120,222 15,151"/><polygon class="facet" points="207,151 149,145 120,222 225,151"/>
+        <path class="top-glint" d="M120 18 153 68 120 81 87 68Z"/><text class="facet-text" x="120" y="60" id="faceNumber">20</text>
+        <text class="roll-mark" x="52" y="105">?</text><text class="roll-mark" x="188" y="105">?</text><text class="roll-mark" x="58" y="166">?</text><text class="roll-mark" x="182" y="166">?</text><text class="roll-mark" x="120" y="171">?</text>
+      </svg></div>
+    </section>
+    <section class="result" aria-live="polite" aria-atomic="true"><span class="result-label" id="resultLabel">Кости брошены?</span><div class="answer" id="answer">Проверь свою удачу.</div></section>
+    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Ответ уже где-то на грани</span></section>
+    <footer>Маленький знак вселенной · 2026</footer>
+  </main>
+  <script>
+    const answers=[
+      'Ни в коем случае. Сегодня не тот день.','Нет. Даже не начинай.','Точно нет. Отложи это.','Не сегодня. Мир подождёт.','Скорее нет. Побереги силы.','Нет, если только это не срочно.','Пожалуй, не сейчас.','Лучше сначала выдохнуть и подумать.','Есть дела поважнее. Наверное.','Проверь ещё раз. Ты точно готов?','Может быть. Решай сам.','Похоже, можно попробовать.','Да, но начни с малого.','Хороший момент, чтобы взяться за дело.','Давай. Ты справишься.','Самое время начать.','Не откладывай — сделай первый шаг.','Да! Прямо сейчас будет отлично.','Абсолютно. Вперёд, ты готов.','Абсолютно. Прямо сейчас — лучшее, что ты можешь сделать.'
+    ];
+    const main=document.querySelector('main'),button=document.querySelector('#rollButton'),answer=document.querySelector('#answer'),label=document.querySelector('#resultLabel'),hint=document.querySelector('#hint'),face=document.querySelector('#faceNumber');let rolling=false;
+    button.addEventListener('click',()=>{if(rolling)return;rolling=true;button.disabled=true;answer.classList.remove('show');label.textContent='Дайс в пути…';hint.textContent='Ловим ответ на лету';main.classList.remove('rolling');void main.offsetWidth;main.classList.add('rolling');const result=Math.floor(Math.random()*20);let tick=0;const ticker=setInterval(()=>{face.textContent=String(Math.ceil(Math.random()*20));if(++tick>=15){clearInterval(ticker);face.textContent=String(result+1)}},75);setTimeout(()=>{main.classList.remove('rolling');label.textContent=`Выпало ${result+1} из 20`;answer.textContent=answers[result];answer.classList.add('show');hint.textContent='Не нравится ответ? Брось ещё раз';button.disabled=false;rolling=false},1250)});
+  </script>
+</body>
+</html>
