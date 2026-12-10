@@ -14,21 +14,22 @@
     main{min-height:100svh;max-width:1100px;margin:auto;padding:28px 28px 24px;display:flex;flex-direction:column;align-items:center;position:relative}
     header{width:100%;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.counter{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}
     .intro{text-align:center;margin-top:clamp(26px,5vh,52px);z-index:1}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(38px,6.6vw,68px);line-height:1.04;letter-spacing:-.065em;margin:13px 0 9px;font-weight:800}.intro p{margin:0;color:var(--muted);font-size:15px}
-    .stage{height:clamp(360px,53vh,540px);width:min(100%,700px);display:grid;place-items:center;perspective:1100px;position:relative;margin:0 auto}.halo{position:absolute;width:min(64vw,440px);aspect-ratio:1;border-radius:50%;background:#dfdfc7;filter:blur(58px);opacity:.66;transition:transform .6s,opacity .6s}.die-shadow{position:absolute;width:min(45vw,320px);height:40px;border-radius:50%;background:#253a2b;filter:blur(25px);opacity:.25;transform:translateY(160px);transition:all .55s}.die-canvas{position:relative;width:min(83vw,560px);height:auto;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 26px 20px #253a2b20);transform:translateZ(0)}
+    .stage{height:min(98vw,980px);width:min(100%,1000px);display:grid;place-items:center;perspective:1400px;position:relative;margin:0 auto}.halo{position:absolute;width:min(72vw,600px);aspect-ratio:1;border-radius:50%;background:#dfdfc7;filter:blur(68px);opacity:.66;transition:transform .6s,opacity .6s}.die-shadow{position:absolute;width:min(58vw,430px);height:52px;border-radius:50%;background:#253a2b;filter:blur(29px);opacity:.25;transform:translateY(min(42vw,410px));transition:all .55s}.die-canvas{position:relative;width:min(98vw,980px);height:auto;aspect-ratio:1;overflow:visible;filter:drop-shadow(0 30px 24px #253a2b20);transform:translateZ(0)}
     .result{min-height:78px;max-width:650px;text-align:center;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1}.result-label{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);min-height:16px}.answer{font-size:clamp(18px,2.7vw,24px);font-weight:700;line-height:1.35;letter-spacing:-.035em;margin-top:7px;opacity:0;transform:translateY(7px);transition:opacity .35s,transform .35s}.answer.show{opacity:1;transform:translateY(0)}
     .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 auto;z-index:1}.roll-button{border:0;border-radius:999px;background:var(--orange);color:#fffdf6;padding:17px 34px;font:700 15px Manrope,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 0 #cb5c37,0 13px 23px #cb5c3726;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}.roll-button:hover{background:#e76d43;transform:translateY(-2px);box-shadow:0 10px 0 #cb5c37,0 17px 25px #cb5c3728}.roll-button:active{transform:translateY(5px);box-shadow:0 3px 0 #cb5c37}.roll-button:focus-visible{outline:3px solid var(--ink);outline-offset:5px}.roll-button:disabled{cursor:wait;opacity:.82}.hint{font-size:11px;color:var(--muted)}footer{width:100%;display:flex;justify-content:center;margin-top:26px;font:10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#929186}
     .rolling .halo{transform:scale(1.18);opacity:.86}.rolling .die-shadow{width:min(36vw,250px);opacity:.37;filter:blur(30px)}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
-    @media(max-height:760px){.intro{margin-top:20px}.stage{height:370px}.die-canvas{width:min(70vw,410px)}.die-shadow{transform:translateY(125px)}footer{margin-top:16px}}
+    @media(max-width:600px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:30px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:min(100vw,500px)}.die-shadow{transform:translateY(142px);width:72vw}.result{min-height:86px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:22px}}
+    @media(max-height:700px) and (min-width:601px){.intro{margin-top:14px}.stage{height:min(72vw,650px)}.die-canvas{width:min(72vw,650px)}.die-shadow{transform:translateY(min(31vw,275px))}footer{margin-top:14px}}
   </style>
 </head>
 <body>
   <main>
     <header><span class="brand">✳ Дела зовут</span><span class="counter">20 ГРАНЕЙ · 1 ОТВЕТ</span></header>
     <section class="intro"><div class="eyebrow">Твой внутренний оракул</div><h1>Пойти делать дела<br>прямо сейчас?</h1><p>Каждый ответ уже написан на своей грани.</p></section>
-    <section class="stage" aria-label="Объёмный двадцатигранный дайс"><div class="halo"></div><div class="die-shadow"></div><canvas class="die-canvas" id="die" width="900" height="900" role="img" aria-label="Трёхмерный дайс с ответами на гранях"></canvas></section>
+    <section class="stage" aria-label="Объёмный двадцатигранный дайс"><div class="halo"></div><div class="die-shadow"></div><canvas class="die-canvas" id="die" width="1400" height="1400" role="img" aria-label="Трёхмерный дайс с ответами на гранях"></canvas></section>
     <section class="result" aria-live="polite" aria-atomic="true"><span class="result-label" id="resultLabel">Готов бросить?</span><div class="answer" id="answer">Выбери ответ, который выпадет.</div></section>
-    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Вращается сам дайс — не картинка</span></section>
+    <section class="actions"><button class="roll-button" id="rollButton" type="button">Бросить дайс</button><span class="hint" id="hint">Ответы напечатаны прямо на гранях</span></section>
     <footer>Маленький знак вселенной · 2026</footer>
   </main>
   <script>
@@ -51,15 +52,30 @@
     function qRotate(q,v){const r=qMul(qMul(q,[0,...v]),[q[0],-q[1],-q[2],-q[3]]);return r.slice(1)}
     function qFromTo(a,b){const d=dot(a,b);if(d<-.999999)return qAxis([1,0,0],Math.PI);const c=cross(a,b);return norm([1+d,c[0],c[1],c[2]])}
     function qSlerp(a,b,t){let d=dot(a,b),end=b;if(d<0){end=b.map(x=>-x);d=-d}if(d>.9995)return norm(a.map((x,i)=>x+(end[i]-x)*t));const th=Math.acos(Math.max(-1,Math.min(1,d))),s=Math.sin(th);return a.map((x,i)=>x*Math.sin((1-t)*th)/s+end[i]*Math.sin(t*th)/s)}
+    // Store a lettering basis per facet so each answer is painted into its own 3D plane.
+    faces.forEach(face=>{const q=qFromTo(face.normal,[0,0,1]),inverse=[q[0],-q[1],-q[2],-q[3]];face.textX=qRotate(inverse,[1,0,0]);face.textY=qRotate(inverse,[0,-1,0])});
     const initial=qMul(qAxis([1,0,0],-.48),qAxis([0,1,0],.68));let rotation=initial,rolling=false;
     function wrapWords(text,maxWidth,font){ctx.font=font;const words=text.split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
     function render(){
-      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,radius=330,focal=1250,light=norm([-0.42,-0.65,1]);ctx.clearRect(0,0,W,H);
+      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,radius=465,focal=1520,light=norm([-0.42,-0.65,1]);ctx.clearRect(0,0,W,H);
       const projected=vertices.map(v=>{const p=qRotate(rotation,v),z=focal/(focal-p[2]*radius);return{x:cx+p[0]*radius*z,y:cy-p[1]*radius*z,z:p[2]*radius,world:p}});
-      const drawFaces=faces.map((f,i)=>{const pts=f.ids.map(id=>projected[id]),normal=qRotate(rotation,f.normal),depth=pts.reduce((s,p)=>s+p.z,0)/3;return{pts,normal,depth,index:i}}).sort((a,b)=>a.depth-b.depth);
+      const drawFaces=faces.map((f,i)=>{const pts=f.ids.map(id=>projected[id]),normal=qRotate(rotation,f.normal),depth=pts.reduce((s,p)=>s+p.z,0)/3;return{pts,world:f.ids.map(id=>projected[id].world),normal,depth,index:i,face:f}}).sort((a,b)=>a.depth-b.depth);
       for(const f of drawFaces){const back=dot(f.normal,[0,0,1])<0;ctx.beginPath();ctx.moveTo(f.pts[0].x,f.pts[0].y);for(let i=1;i<3;i++)ctx.lineTo(f.pts[i].x,f.pts[i].y);ctx.closePath();
         const shade=Math.max(0,dot(f.normal,light)),base=back?'#254631':'#315841',boost=Math.round(shade*30);ctx.fillStyle=back?'rgba(29,55,39,.32)':`rgb(${38+boost*.45},${78+boost},${56+boost*.65})`;ctx.fill();ctx.strokeStyle=back?'rgba(188,211,174,.22)':'rgba(181,211,176,.85)';ctx.lineWidth=2.2;ctx.stroke();
-        if(!back){ctx.save();ctx.clip();const center={x:(f.pts[0].x+f.pts[1].x+f.pts[2].x)/3,y:(f.pts[0].y+f.pts[1].y+f.pts[2].y)/3};const width=Math.min(...[0,1,2].map(i=>Math.hypot(f.pts[i].x-f.pts[(i+1)%3].x,f.pts[i].y-f.pts[(i+1)%3].y)))*.58;let size=Math.max(10,Math.min(17,width/5.2)),lines=wrapWords(answers[f.index],width,`600 ${size}px Manrope, sans-serif`);while(lines.length*size*1.12>width*.95&&size>8){size--;lines=wrapWords(answers[f.index],width,`600 ${size}px Manrope, sans-serif`)}ctx.fillStyle='#f6f1e8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`600 ${size}px Manrope, sans-serif`;const total=lines.length*size*1.08;lines.forEach((line,i)=>ctx.fillText(line,center.x,center.y-total/2+(i+.5)*size*1.08,width));ctx.restore()}
+        if(!back){
+          const [A,B,C]=f.pts,[wa,wb,wc]=f.world,face=f.face;
+          const local=world=>({x:dot(world,face.textX),y:dot(world,face.textY)}),la=local(wa),lb=local(wb),lc=local(wc);
+          const du1=lb.x-la.x,dv1=lb.y-la.y,du2=lc.x-la.x,dv2=lc.y-la.y,dx1=B.x-A.x,dy1=B.y-A.y,dx2=C.x-A.x,dy2=C.y-A.y,det=du1*dv2-du2*dv1;
+          const ma=(dx1*dv2-dx2*dv1)/det,mc=(-dx1*du2+dx2*du1)/det,mb=(dy1*dv2-dy2*dv1)/det,md=(-dy1*du2+dy2*du1)/det,me=A.x-ma*la.x-mc*la.y,mf=A.y-mb*la.x-md*la.y;
+          const side=(Math.hypot(du1,dv1)+Math.hypot(du2,dv2)+Math.hypot(lc.x-lb.x,lc.y-lb.y))/3,height=side*Math.sqrt(3)/2,maxWidth=side*.64;
+          ctx.save();ctx.clip();
+          // The local axes are attached to this facet in 3D, so the lettering turns with the face.
+          ctx.transform(ma,mb,mc,md,me,mf);
+          let size=side*.145,lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`);
+          while(lines.length*size*1.1>height*.68&&size>side*.075){size-=side*.008;lines=wrapWords(answers[f.index],maxWidth,`700 ${size}px Manrope, sans-serif`)}
+          ctx.fillStyle='#f6f1e8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${size}px Manrope, sans-serif`;
+          const centerX=(la.x+lb.x+lc.x)/3,centerY=(la.y+lb.y+lc.y)/3,total=lines.length*size*1.1;lines.forEach((line,i)=>ctx.fillText(line,centerX,centerY-total/2+(i+.5)*size*1.1,maxWidth));ctx.restore()
+        }
       }
       requestAnimationFrame(render)
     }
