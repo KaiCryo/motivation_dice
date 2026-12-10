@@ -27,7 +27,7 @@
       footer{grid-area:footer;align-self:center;margin:0}
     }
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
-    @media(max-width:800px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:30px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:100%;height:100%}.die-shadow{transform:translateY(142px);width:72vw}.result{min-height:86px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:22px}}
+    @media(max-width:800px){main{padding:20px 10px 22px}.counter{font-size:9px}.intro{margin-top:20px}.stage{height:min(112vw,500px);min-height:390px;width:100%}.die-canvas{width:100%;height:100%}.die-shadow{transform:translateY(160px);width:72vw}.result{min-height:58px;padding-inline:8px}.answer{font-size:clamp(17px,5vw,22px)}footer{margin-top:16px}}
     @media(max-height:700px) and (min-width:801px){main{padding-top:12px;padding-bottom:10px}.intro h1{font-size:clamp(34px,3.5vw,48px)}.die-canvas{width:100%;height:100%}.roll-button{padding:13px 28px}footer{font-size:9px}}
   </style>
 </head>
@@ -64,7 +64,7 @@
     }
     const green='#315841',edge='#91ad82',dieRadius=1.55,dieFaces=[];
     function makeFaceTexture(face,index){
-      const canvas=document.createElement('canvas');canvas.width=canvas.height=768;const c=canvas.getContext('2d'),size=canvas.width,pad=.075;
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=768;const c=canvas.getContext('2d'),size=canvas.width,pad=.13;
       const align=new THREE.Quaternion().setFromUnitVectors(face.normal,new THREE.Vector3(0,0,1)),inverse=align.clone().invert();
       const textX=new THREE.Vector3(1,0,0).applyQuaternion(inverse),textY=new THREE.Vector3(0,1,0).applyQuaternion(inverse);
       const local=face.ids.map(id=>({x:vertices[id].dot(textX),y:vertices[id].dot(textY)}));
@@ -74,9 +74,9 @@
       c.clearRect(0,0,size,size);c.beginPath();c.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>c.lineTo(p.x,p.y));c.closePath();c.fillStyle=green;c.fill();c.strokeStyle=edge;c.lineWidth=7;c.stroke();
       const centroid={x:points.reduce((s,p)=>s+p.x,0)/3,y:points.reduce((s,p)=>s+p.y,0)/3};
       c.textAlign='center';c.textBaseline='middle';c.fillStyle='#c2d5b6';c.font='500 24px "DM Mono", monospace';c.fillText(String(index+1).padStart(2,'0'),centroid.x,centroid.y-size*.18);
-      const maxWidth=size*.54;let font=43;c.font=`700 ${font}px Manrope, sans-serif`;
-      const words=answers[index].split(' '),lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);
-      while(lines.length*font*1.12>size*.34&&font>30){font-=2;c.font=`700 ${font}px Manrope, sans-serif`}
+      const maxWidth=size*.43;let font=40;
+      const wrapAnswer=()=>{c.font=`700 ${font}px Manrope, sans-serif`;const words=answers[index].split(' '),result=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(c.measureText(test).width>maxWidth&&line){result.push(line);line=word}else line=test}if(line)result.push(line);return result};
+      let lines=wrapAnswer();while((lines.length*font*1.12>size*.31||lines.some(text=>c.measureText(text).width>maxWidth))&&font>26){font-=2;lines=wrapAnswer()}
       const lineHeight=font*1.12,total=lines.length*lineHeight;c.fillStyle='#fffaf0';c.font=`700 ${font}px Manrope, sans-serif`;
       lines.forEach((text,i)=>c.fillText(text,centroid.x,centroid.y+size*.055-total/2+(i+.5)*lineHeight));
       const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();texture.needsUpdate=true;return{texture,uv};
@@ -93,7 +93,7 @@
     edgeGeometry.setAttribute('position',new THREE.Float32BufferAttribute(edgePositions,3));const seams=new THREE.LineSegments(edgeGeometry,new THREE.LineBasicMaterial({color:0x9ab78c,transparent:true,opacity:.8}));die.add(seams);
     die.quaternion.setFromEuler(new THREE.Euler(-.48,.68,.02));
 
-    function resize(){const rect=stage.getBoundingClientRect();if(!rect.width||!rect.height)return;renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.fov=36;const fit=Math.max(1,1/camera.aspect);camera.position.z=6.7*Math.min(1.75,fit);camera.updateProjectionMatrix()}
+    function resize(){const rect=stage.getBoundingClientRect();if(!rect.width||!rect.height)return;renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.fov=36;const fit=Math.max(1,1/camera.aspect);const zoomBase=window.matchMedia('(max-width: 800px)').matches?5.58:6.7;camera.position.z=zoomBase*Math.min(1.75,fit);camera.updateProjectionMatrix()}
     new ResizeObserver(resize).observe(stage);resize();
     const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let rolling=false;
     function render(){requestAnimationFrame(render);renderer.render(scene,camera)}render();
